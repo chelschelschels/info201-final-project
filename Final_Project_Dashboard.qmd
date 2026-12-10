@@ -1,0 +1,357 @@
+---
+title: "Education Attainment and Mental Distress Across U.S. Counties"
+author: "Remla Zeyne, Gaby Huerta-Soto, Chelsea Gichohi"
+date: today
+format:
+  dashboard:
+    embed-resources: true
+    theme: minty
+    orientation: columns
+    scrolling: true
+---
+```{r}
+#| include: false
+library(tidyverse)
+library(usmap)
+
+wrangled <- read.csv("wrangled.csv")
+```
+# Introduction, Data Context, Group Information {scrolling="true"}
+
+## Row {.tabset}
+
+### 1.1: Topical Overview
+
+::: {.card title="**Big Picture Questions:**"}
+1. What is the relationship between educational attainment and frequent mental distress across US counties?
+
+2.  How does average mental distress differ between counties with low, medium and high education levels?
+
+3. Which states have the highest average rates of frequent mental distress?
+:::
+
+::: {.card title="**Background:**" fill="false"}
+Mental health can be influenced by many different factors, including an individual's socioeconomic status, environment and access to education. According to [Healthy People 2030](https://odphp.health.gov/healthypeople/priority-areas/social-determinants-health), education is one of the social determinants of health that can influence an individual's overall health and well-being. Through our project, we hope to better understand the relationship between educational attainment and frequent mental distress across different counties in the United States.
+:::
+
+::: {.card title="**Data Sources:**" fill="false"}
+First Data Source: [County-level Datasets by the USDA](https://www.ers.usda.gov/data-products/county-level-data-sets/county-level-data-sets-download-data){.uri}
+
+Second Data Source: [PLACES: County Data by the CDC](https://data.cdc.gov/500-Cities-Places/PLACES-County-Data-GIS-Friendly-Format-2025-releas/i46a-9kgh/about_data){.uri}
+:::
+
+::: {.card title="**Justification**" fill="false"}
+We chose this topic because mental health is an important public health concern and educational opportunities can vary significantly depending on where an individual lives. By examining the relationship between educational attainment and frequent mental distress we hope to better understand whether there are disparities between counties with different levels of education. Our findings may also help find areas that could benefit from additional mental health resources and educational opportunities.
+:::
+
+
+:::{.card title="**Ethics and Limitations**" fill="false"}
+Some ethical questions to consider are:
+
+- By looking at higher education level vs lower education level causing lower mental distress rate are we stigmatize counties based on the results and people who live within those counties?
+
+- What group of people are being represented in this dataset and are their some who may be left out or excluded that are resulting in different results?
+
+- Are there other factors that may influence mental distress besides educational attainment?
+
+Limitations:
+
+- The age groups represented in the two datasets are different from each other.
+
+- Mental health data comes from surveys and statistical estimates and therefore may not reflect everyone's experiences within a county.
+
+- Our analysis looks at relationships at the county level rather than the individual level.
+
+- Our findings show an association between educational attainment and mental distress, but that doesn't mean it's a direct causation.
+
+
+<img src="stress_img.jpg"
+  width="45%"
+  alt="cartoon image of a female wearing glasses on her head while holding a pen and a book in front of her, stressed by many thoughts">
+:::
+
+
+### 1.2: Data Context
+::: {.panel-tabset}
+
+### Dataset #1:
+**Dataset #1:** [County-level Datasets by the USDA](https://www.ers.usda.gov/data-products/county-level-data-sets/county-level-data-sets-download-data){.uri}
+
+**Created by:** USDA Economic Research Service.
+
+For our analysis, we focused on educational attainment data collected between 2019 and 2023 through the American Community Survey (ACS). This dataset contains information about educational attainment across different U.S. counties and includes the number and percentage of adults who completed different levels of education. It includes information on high school graduates, individuals who attended some college and those who earned a bachelor’s degree or higher. The education dataset contains 169,245 rows and 5 columns: FIPS Code, State, Area name, Attribute and Value. Each row represents a specific educational measure for a geographic area. The data was colected using survey estimates that come from data that was collected over the span of 5 years. 
+
+This dataset allows us to know more about the population that we are interested in as we want to learn if counties with different education level has an effect on mental distress. One shorcoming is that the data starts at adults who are 25 years of age or older while our other dataset starts at the age of 18 years and older.
+
+### Dataset #2:
+**Dataset #2:** [PLACES: County Data by the CDC](https://data.cdc.gov/500-Cities-Places/PLACES-County-Data-GIS-Friendly-Format-2025-releas/i46a-9kgh/about_data){.uri}
+
+**Created by:** PLACES Project by the Center for Disease Control and Prevention (CDC) 
+
+This dataset provides information about health outcomes across the U.S. counties. Includes data about various topics such as depression, frequent mental stress, diabetes along other health conditions. The data is colected by using information from national health surveys and statistical models. The CDC dataset contains 3,143 rows and 167 columns. Some of the columns include StateAbbr, StateDesc, CountyName, CountyFIPS, TotalPopulation and MHLTH_CrudePrev. Each row represents a county and includes the estimates for different health conditions. The estimates for frequent mental distress are based on survey data collected in 2023.
+
+The dataset allows us to know more about the population that we are interested in as it includes both counties in the U.S. and mental distress. Which are the two focuse areas that we are interested in as it will allow us to compare how education level has an effect on mental distress.
+:::
+
+
+### 1.3: Group Information
+
+::: {.panel-tabset}
+
+### Group Introduction
+
+As a group, we are interested in exploring the relationship between educational attainment and mental health, as well as how this relationship varies across communities in the United States.
+
+### Remla Zeyne
+
+**Remla Zeyne** (student at the University of Washington; remlaz@uw.edu) is interested in understanding how specific socioeconomic factors, in this case education can influence health outcomes across different communities. As an Informatics student, she is also interested in exploring how data and technology can be used to better understand health disparities.
+
+### Gaby Huerta-Soto
+
+**Gaby Huerta-Soto** (student at the University of Washington; ghuert@uw.edu), is interested in observing how counties with different educational attainment will result in lower or higher rates of mental distress. As future a Informatic student being able to understand how technology and data science can be used to understand/analyse real world problems that will also help her in her future career.
+
+### Chelsea Gichohi
+
+**Chelsea Gichohi** (student at the University of Washington; chelsg8@uw.edu) is interested in understanding how educational opportunities may influence mental health across different communities. She is also interested in how technology and data science can be used to better understand real-world problems and address disparities within communities.
+
+:::
+
+
+# Question One & Visualization {orientation="rows" scrolling="true"}
+
+::: {.card title="**Question:**" fill="false"}
+What is the relationship between educational attainment and frequent mental distress across US counties?
+:::
+
+## Row {.flow}
+
+### Column {width=60%}
+
+```{r}
+#| title: Scatterplot
+#| fill: false
+#| echo: true
+
+ggplot(wrangled, aes(x = bachelors_pct, y = distress_pct)) +
+  geom_point(color = "steelblue", alpha = 0.5) +
+  geom_smooth(method = "lm", se = FALSE, color = "darkred") +
+  labs(
+    title = "Educational Attainment and Frequent Mental Distress",
+    x = "Adults with a Bachelor's Degree or Higher (%)",
+    y = "Frequent Mental Distress (%)"
+  ) +
+  theme_minimal()
+```
+
+### Column {width=40%}
+::: {.card title="**Data Transformation:**" fill="false"}
+Before creating the scatterplot, we joined the education and mental health datasets using the county FIPS codes and state abbreviations. We used filter() to select the percentage of adults with a bachelor's degree or higher from 2019-2023 and select() to keep the columns relevant to our analysis. We also removed records with missing mental distress values so that we could compare educational attainment and mental distress across counties with available data. Since we wanted to compare individual counties rather than averages, no additional grouping was needed for this visualization.
+:::
+
+
+::: {.card title="**Description and Findings:**" fill="false"}
+We chose a scatterplot because it allows us to visualize the relationship between two numerical variables. We included a trend line to better understand the overall relationship between educational attainment and frequent mental distress.
+
+Based on the scatterplot, counties with higher levels of educational attainment tend to have lower rates of frequent mental distress. However, some counties do not follow this trend, suggesting that other factors may also affect mental health.
+:::
+
+
+# Question Two & Visualization {orientation="rows" scrolling="true"}
+
+:::{.card title="**Question:**" fill="false"}
+Question: How does average mental distress differ between counties with low, medium and high education levels?
+:::
+
+
+## Row {.flow}
+
+## Row {height="15%"}
+
+```{r}
+#| title: Distress Summary
+#| fill: false
+#| echo: true
+
+# average mental distress per group
+distress_summary <- wrangled |>
+  filter(!is.na(education_level)) |>
+  group_by(education_level) |>
+  summarize(
+    avg_distress = mean(distress_pct, na.rm = TRUE),
+    county_count = n(),
+    min_distress = min(distress_pct),
+    max_distress = max(distress_pct)
+  )
+
+distress_summary
+```
+
+
+:::{.card title="**Data Transformation:**" fill="false"}
+We transformed the data by filtering education level using the filter function. In the filtering process we decided to remove counties that may contain missing values on education level. After that we then grouped by only education level to be able to calculate the average and used na.rm = TRUE to skip any distress valuse that my be missing on counties. The summary results show the avarage rate of mental distress based on each education level.
+
+We also calculated the number of counties and the minimum and maximum rates of mental distress within each education group. This allows us to better understand the differences within each group rather than only comparing their averages. Our education levels were determined using quartiles, with the lowest 25% of counties categorized as low, the middle 50% as medium and the highest 25% as high based on educational attainment.
+:::
+
+
+## Row {.flow}
+
+## Row {height="25%"}
+
+```{r}
+#| title: "**Bar Chart**"
+#| fill: false
+#| echo: true
+
+# making bar chart
+ggplot(distress_summary, aes(x = education_level, y = avg_distress, fill = education_level)) +
+  geom_col() +
+  geom_text(aes(label = round(avg_distress, 1)), vjust = -0.5) +
+  scale_fill_manual(values = c("Low" = "darkblue", "Medium" = "skyblue", "High" = "lightblue")) +
+  labs(
+      title = "Average Mental Distress by County Education Level",
+      x = "County Education Level",
+      y = "Average Mental Distress (%)",
+      fill = "Education Level"
+    )
+```
+
+
+::: {.card title="**Description and Findings:**"}
+We decided to use a bar graph as it lets us visually see better the results of the averages across counties with different education level. We are able to see how much or less different the averages are from one another. The lighter shades of blue represent counties with high and medium level of education levels and their average of mental distress. While the darker shade of blue represents counties with low education level and it's average mental distress.
+
+Based on the visualization we can see that counties with high and medium education levels have a lower mental distress compared to counties with low education level. The averages compared to counties with low education level differ between 1.9 to 2.9 percentage points. This shows us that counties who have a high or medium education level have a relatively lower mental distress compared to counties who have a low education level.
+
+Although counties with high education levels had a lower average rate of mental distress, their rates ranged from 11.5% to 23.4%. Counties with low education levels had rates ranging from 12.9% to 25.7%. The overlap between these groups suggests that educational attainment is not the only factor that may influence mental distress across counties.
+
+:::
+
+# Question Three & Visualization {orientation="rows" scrolling="true"}
+
+::: {.card title="**Question:**" fill="false"}
+Which states have the highest average rates of frequent mental distress?
+:::
+
+## Row {.flow}
+
+## Row {height="5%"}
+
+```{r}
+#| title: State Distress Summary
+#| fill: false
+#| echo: true
+
+state_distress <- wrangled |>
+  group_by(state_abbr) |>
+  summarize(avg_distress = mean(distress_pct)) |>
+  rename(state = state_abbr)
+
+state_distress |>
+  arrange(desc(avg_distress)) |>
+  head(5)
+```
+
+
+::: {.card title="**Data Transformation:**" fill="false"}
+Since our dataset contains county-level data, we grouped the counties by state and calculated the average rate of frequent mental distress for each state. We then arranged the averages in descending order to determine which states had the highest rates.
+:::
+
+## Row {.flow}
+
+## Row {height="10%"}
+
+```{r}
+#| include: false
+
+library(tidyverse)
+library(usmap)
+library(plotly)
+```
+
+```{r}
+#| title: Map
+#| fill: false
+#| echo: true
+
+distress_map <- plot_usmap(regions = "states",
+                           data = state_distress,
+                           values = "avg_distress") +
+  aes(text = paste0(full, "<br>Avg Distress: ", round(avg_distress, 1), "%")) +
+  scale_fill_continuous(low = "mistyrose",
+                        high = "darkred",
+                        name = "Mental Distress (%)") +
+  labs(title = "Average Frequent Mental Distress by State")
+
+ggplotly(distress_map, tooltip = "text")
+```
+
+
+::: {.card title="**Description and Findings:**" fill="false"}
+We chose to create a map because it allows us to identify geographic patterns in rates of frequent mental distress. The darker shades of red represent higher average rates, whereas the lighter shades represent lower average rates.
+
+Based on our visualization, West Virginia had the highest average rate of frequent mental distress at approximately 21.1%, followed by Tennessee at 20.1% and Louisiana at 20.0%. Nebraska and North Dakota had some of the lowest rates. We also noticed that several Southern states had relatively high rates of frequent mental distress.
+:::
+
+## Row {.flow}
+
+## Row {height="10%"}
+
+```{r}
+#| title: Checking Missing Data
+#| fill: false
+#| echo: true
+
+state_distress |>
+  filter(is.na(avg_distress))
+
+state_distress |>
+  filter(state == "KY" | state == "PA")
+
+wrangled |>
+  summarize(
+    total_counties = n(),
+    total_states = n_distinct(state_abbr)
+  )
+
+wrangled |>
+  group_by(state_abbr) |>
+  summarize(county_count = n())
+```
+
+
+::: {.card title="**Limitations:**" fill="false"}
+After looking further into our dataset, we found that only 41 states and Washington, D.C. were represented in our final analysis. The nine missing states were Alaska, Alabama, Arkansas, Arizona, California, Colorado, Connecticut, Kentucky and Pennsylvania. Kentucky and Pennsylvania were included in our joined dataset but were removed during data cleaning because their mental distress values were missing. This limits our ability to compare rates of frequent mental distress across all 50 states. Additionally, our calculations give each county equal weight regardless of its population size, which may not accurately reflect the overall rate of mental distress within each state.
+:::
+
+## Row {.flow}
+
+::: {.card title="**Novel Tool and Coding Notes:**" fill="false"}
+We used the usmap package and the plot_usmap() function to create a map of the United States. This allowed us to identify geographic patterns and compare neighboring states in a way that would have been more difficult using a traditional bar chart.
+
+We also used scale_fill_continuous() to create a gradient of light to dark red based on the average rates of frequent mental distress. I learned how to use these tools in INFO 201 as well as a previous Statistics course here at UW.
+:::
+
+# Conclusion {orientation="rows" scrolling="true"}
+
+## Row {.flow}
+
+::: {.card title="**Key Findings**" fill="false"}
+
+While doing our analysis, we found that counties with higher levels of educational attainment generally had lower rates of frequent mental distress. This was also shown in our second visualization where counties with low education levels had the highest average rate of mental distress at 18.8% and counties with medium and high education levels at 16.9% and 15.9%. While our findings show a negative relationship between educational attainment and mental distress this does not mean that one directly causes the other. We also found that mental distress rates varied within each education group. Although counties with higher educational attainment had a lower average rate of mental distress, some still experienced relatively high rates. This further suggests that other factors besides education may contribute to mental distress.
+:::
+
+## Row {.flow}
+
+::: {.card title="**Geographic Findings and Limitations**" fill="false"}
+
+We also found that rates of frequent mental distress varied across the United States, as West Virginia, Tennessee and Louisiana have the highest average rates. Several limitations may have affected our findings, including the absence of nine states from our final dataset. Since these states are not represented, our findings may not accurately reflect the entire United States, and we cannot determine whether including them would increase or decrease our overall estimates. Also, when we were calculating the average for each state, we did not account for differences in county population sizes, and this may have resulted in an overestimation or underestimation of mental distress rates in certain states, though it is difficult for us to determine which.
+:::
+
+## Row {.flow}
+
+::: {.card title="**Future Research**" fill="false"}
+
+For future research, it would be interesting to look at other factors that may influence mental health, like income, employment status and access to healthcare. We could also look at differences between rural and urban counties and think about population sizes when calculating state averages, and this would allow us to better understand why certain counties experience higher rates of mental distress than others.
+
+:::
+
